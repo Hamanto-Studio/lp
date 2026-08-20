@@ -197,6 +197,14 @@ h1 {
 .app-card h3 { margin: 10px 0 8px; font-size: 23px; letter-spacing: -0.035em; }
 .app-card p { color: #b5b5b5; font-size: 14px; line-height: 1.5; }
 
+@media (min-width: 901px) {
+    .app-card:first-child {
+        width: calc((100% - 28px) / 3);
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+}
+
 .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .service-card {
     min-height: 310px;
