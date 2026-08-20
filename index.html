@@ -2,797 +2,139 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hamanto Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="description" content="Hamanto Studio creates thoughtful apps and digital products for modern life.">
+    <title>Hamanto Studio - Apps for Modern Life</title>
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .black-hole {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, #000 0%, #1a1a1a 100%);
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .black-hole::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 200vmax;
-            height: 200vmax;
-            background: radial-gradient(circle at center, 
-                rgba(255, 255, 255, 0.1) 0%,
-                rgba(255, 255, 255, 0.05) 20%,
-                transparent 60%);
-            animation: rotate 20s linear infinite;
-        }
-
-        .black-hole::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 150vmax;
-            height: 150vmax;
-            background: radial-gradient(circle at center,
-                rgba(0, 0, 0, 0) 0%,
-                rgba(0, 0, 0, 0.8) 50%,
-                rgba(0, 0, 0, 1) 100%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-
-        .particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            animation: particle 3s linear infinite;
-        }
-
-        @keyframes rotate {
-            from {
-                transform: translate(-50%, -50%) rotate(0deg);
-            }
-            to {
-                transform: translate(-50%, -50%) rotate(360deg);
-            }
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 0.5;
-                transform: translate(-50%, -50%) scale(1);
-            }
-            50% {
-                opacity: 0.8;
-                transform: translate(-50%, -50%) scale(1.1);
-            }
-        }
-
-        @keyframes particle {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translate(var(--tx), var(--ty)) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        header {
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            animation: fadeInDown 0.8s ease-out;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            z-index: 1000;
-        }
-
-        .studio-icon {
-            width: 40px;
-            height: 40px;
-            transition: transform 0.3s ease;
-        }
-
-        .studio-icon:hover {
-            transform: rotate(10deg);
-        }
-
-        .studio-name {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #ffffff;
-        }
-
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            position: relative;
-            z-index: 1;
-            margin-top: 80px;
-        }
-
-        .hero {
-            text-align: center;
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.8);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .stats-container {
-            display: flex;
-            gap: 3rem;
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 1.5rem 3rem;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .stat-item {
-            text-align: center;
-            position: relative;
-        }
-
-        .stat-item:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            right: -1.5rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, 
-                rgba(255, 255, 255, 0.1),
-                rgba(255, 255, 255, 0.2),
-                rgba(255, 255, 255, 0.1));
-        }
-
-        .stat-number {
-            font-size: 2.25rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.25rem;
-            font-feature-settings: "tnum";
-            font-variant-numeric: tabular-nums;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-            background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.7);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .services-container {
-            margin-bottom: 3rem;
-            animation: fadeInUp 0.8s ease-out 0.6s backwards;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 1.5rem 3rem;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .services-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 1rem;
-        }
-
-        .services-grid {
-            display: flex;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-card {
-            text-align: center;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: inherit;
-            animation: fadeInUp 0.8s ease-out 0.8s backwards;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 24px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .service-card:hover {
-            transform: scale(1.05) translateY(-10px);
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .service-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .service-name {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-        }
-
-        .service-description {
-            color: rgba(255, 255, 255, 0.8);
-            max-width: 300px;
-            margin: 0 auto;
-        }
-
-        .service-price {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 0.5rem;
-        }
-
-        .price-label {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.7);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .price-amount {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin: 0 0.5rem;
-        }
-
-        .price-period {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.7);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .cta-container {
-            text-align: center;
-        }
-
-        .cta-button {
-            padding: 1rem 2rem;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 24px;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #ffffff;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .apps-container {
-            display: flex;
-            gap: 4rem;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease-out 0.8s backwards;
-        }
-
-        .app {
-            text-align: center;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: inherit;
-            animation: fadeInUp 0.8s ease-out 0.8s backwards;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 24px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .app:hover {
-            transform: scale(1.05) translateY(-10px);
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .app-icon {
-            width: 90px;
-            height: 90px;
-            border-radius: 20px;
-            margin-bottom: 1rem;
-            object-fit: contain;
-            padding: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .app:hover .app-icon {
-            transform: scale(1.1);
-        }
-
-        .app-name {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-        }
-
-        .app-description {
-            color: rgba(255, 255, 255, 0.8);
-            max-width: 300px;
-            margin: 0 auto;
-        }
-
-        footer {
-            padding: 1.5rem 2rem;
-            text-align: center;
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.875rem;
-            animation: fadeInUp 0.8s ease-out 1s backwards;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 0.75rem 1rem;
-            }
-
-            .studio-icon {
-                width: 32px;
-                height: 32px;
-            }
-
-            .studio-name {
-                font-size: 1.1rem;
-            }
-
-            main {
-                margin-top: 60px;
-                padding: 1rem;
-            }
-
-            .stats-container {
-                gap: 2rem;
-                padding: 1.25rem 2rem;
-                margin: 0 1rem 2rem 1rem;
-            }
-
-            .stat-item:not(:last-child)::after {
-                right: -1rem;
-                height: 30px;
-            }
-
-            .stat-number {
-                font-size: 1.75rem;
-            }
-
-            .stat-label {
-                font-size: 0.8rem;
-            }
-
-            .services-container {
-                padding: 1.25rem 2rem;
-            }
-
-            .services-grid {
-                flex-direction: column;
-            }
-
-            .service-card {
-                width: 100%;
-            }
-
-            .hero h1 {
-                font-size: 1.75rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-                padding: 0 1rem;
-            }
-
-            .app-icon {
-                width: 80px;
-                height: 80px;
-                border-radius: 16px;
-                padding: 6px;
-            }
-        }
-
-        .services-elegant {
-            max-width: 900px;
-            margin: 3rem auto 2rem auto;
-            padding: 2.5rem 2rem 2rem 2rem;
-            background: rgba(255,255,255,0.08);
-            border-radius: 32px;
-            box-shadow: 0 8px 40px rgba(0,0,0,0.18);
-            backdrop-filter: blur(18px);
-            border: 1.5px solid rgba(255,255,255,0.13);
-            text-align: center;
-        }
-        .services-elegant-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 2.5rem;
-            letter-spacing: 0.01em;
-            text-shadow: 0 2px 24px rgba(0,0,0,0.18);
-        }
-        .services-elegant-grid {
-            display: flex;
-            gap: 2.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 2.5rem;
-        }
-        .services-elegant-card {
-            flex: 1 1 320px;
-            max-width: 380px;
-            background: rgba(255,255,255,0.13);
-            border-radius: 24px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-            padding: 2rem 1.5rem 1.5rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: transform 0.25s cubic-bezier(.4,2,.6,1), box-shadow 0.25s;
-            border: 1px solid rgba(255,255,255,0.10);
-            position: relative;
-        }
-        .services-elegant-card:hover {
-            transform: translateY(-8px) scale(1.03);
-            box-shadow: 0 8px 40px rgba(0,0,0,0.22);
-        }
-        .services-elegant-icon {
-            font-size: 3.2rem;
-            margin-bottom: 1.2rem;
-            background: rgba(255,255,255,0.10);
-            border-radius: 50%;
-            width: 70px;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.10);
-        }
-        .services-elegant-content h3 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.7rem;
-            letter-spacing: 0.01em;
-        }
-        .services-elegant-content p {
-            color: rgba(255,255,255,0.88);
-            font-size: 1.05rem;
-            margin-bottom: 1.2rem;
-            line-height: 1.6;
-        }
-        .services-elegant-price {
-            background: rgba(255,255,255,0.09);
-            border-radius: 12px;
-            padding: 0.7rem 1.2rem;
-            font-size: 1.05rem;
-            color: #fff;
-            font-weight: 500;
-            display: inline-block;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-        }
-        .services-elegant-price strong {
-            font-size: 1.25rem;
-            color: #fff;
-            font-weight: 700;
-            margin: 0 0.3rem;
-            letter-spacing: 0.01em;
-        }
-        .services-elegant-cta {
-            margin-top: 2.5rem;
-        }
-        .services-elegant-cta p {
-            color: rgba(255,255,255,0.93);
-            font-size: 1.18rem;
-            margin-bottom: 1.2rem;
-        }
-        .services-elegant-button {
-            display: inline-block;
-            background: linear-gradient(90deg, #4CAF50 0%, #43e97b 100%);
-            color: #fff;
-            padding: 1rem 2.5rem;
-            border-radius: 32px;
-            font-size: 1.15rem;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 4px 24px rgba(76, 175, 80, 0.18);
-            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-            border: none;
-        }
-        .services-elegant-button:hover {
-            background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
-            transform: translateY(-2px) scale(1.04);
-            box-shadow: 0 8px 32px rgba(67, 233, 123, 0.22);
-        }
-        @media (max-width: 900px) {
-            .services-elegant-grid {
-                flex-direction: column;
-                gap: 2rem;
-            }
-            .services-elegant-card {
-                max-width: 100%;
-            }
-            .services-elegant {
-                padding: 1.5rem 0.5rem 1.5rem 0.5rem;
-            }
-        }
-        .services-elegant-toggle {
-            display: inline-block;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(90deg, #232526 0%, #414345 100%);
-            color: #fff;
-            border: none;
-            border-radius: 24px;
-            padding: 0.7rem 2rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.10);
-            transition: background 0.2s, transform 0.2s;
-        }
-        .services-elegant-toggle:hover {
-            background: linear-gradient(90deg, #414345 0%, #232526 100%);
-            transform: translateY(-2px) scale(1.03);
-        }
-        .services-elegant-expandable {
-            max-height: 0;
-            overflow: hidden;
-            opacity: 0;
-            transition: max-height 0.6s cubic-bezier(.4,2,.6,1), opacity 0.4s;
-        }
-        .services-elegant-expandable.expanded {
-            max-height: 1200px;
-            opacity: 1;
-            transition: max-height 0.8s cubic-bezier(.4,2,.6,1), opacity 0.5s;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-    <div class="black-hole"></div>
-    <div class="particles" id="particles"></div>
-
-    <header>
-        <img src="hamanto-studio-icon.png" alt="Hamanto Studio" class="studio-icon">
-        <span class="studio-name">Hamanto Studio</span>
+    <header class="site-header shell">
+        <a class="brand" href="#top" aria-label="Hamanto Studio home">
+            <img src="hamanto-studio-icon.png" alt="" width="24" height="24">
+            <span>Hamanto Studio</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#apps">Apps</a>
+            <a href="#services">Services</a>
+            <a href="#company">Company</a>
+        </nav>
+        <a class="button" href="mailto:robi@hamanto.com">Get in touch</a>
     </header>
 
-    <main>
-        <div class="hero">
-            <h1>Innovative Apps for Modern Life</h1>
-            <p>Discover our collection of thoughtfully designed applications that make your daily life easier and more enjoyable.</p>
-        </div>
-
-        <div class="stats-container">
-            <div class="stat-item">
-                <div class="stat-number" id="totalUsers">0</div>
-                <div class="stat-label">Total Users</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" id="activeApps">5</div>
-                <div class="stat-label">Active Apps</div>
-            </div>
-        </div>
-
-        <div class="apps-container">
-            <a href="https://halalin.co" class="app" target="_blank">
-                <img src="halalin-icon.png" alt="Halalin" class="app-icon">
-                <h2 class="app-name">Halalin</h2>
-                <p class="app-description">Find halal products, restaurants, and prayer places in Taiwan</p>
-            </a>
-            <a href="https://hamanto-studio.github.io/spend-limit-lp/" class="app" target="_blank">
-                <img src="spend-limit-icon.png" alt="SpendLimit" class="app-icon">
-                <h2 class="app-name">SpendLimit</h2>
-                <p class="app-description">Track expenses and manage your budget effectively</p>
-            </a>
-        </div>
-
-        <section class="services-elegant">
-            <h2 class="services-elegant-title">Our Services</h2>
-            <button id="toggleServices" class="services-elegant-toggle">Show Services</button>
-            <div class="services-elegant-expandable" id="servicesExpandable">
-                <div class="services-elegant-grid">
-                    <div class="services-elegant-card">
-                        <div class="services-elegant-icon" aria-label="Mobile App">📱</div>
-                        <div class="services-elegant-content">
-                            <h3>Mobile App Development</h3>
-                            <p>Custom mobile applications for Android and iOS. We deliver beautiful, high-performance apps tailored to your needs.</p>
-                            <div class="services-elegant-price">
-                                <span>Starting from</span>
-                                <strong>$25,000</strong>
-                                <span>for minimum 6 months project</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="services-elegant-card">
-                        <div class="services-elegant-icon" aria-label="AI Solutions">🤖</div>
-                        <div class="services-elegant-content">
-                            <h3>AI Solutions</h3>
-                            <p>Build and integrate advanced AI into mobile apps. From machine learning to NLP, we bring intelligence to your products.</p>
-                            <div class="services-elegant-price">
-                                <span>Starting from</span>
-                                <strong>$35,000</strong>
-                                <span>for minimum 6 months project</span>
-                            </div>
-                        </div>
+    <main id="top">
+        <section class="hero shell">
+            <div class="hero-copy">
+                <div>
+                    <p class="eyebrow">Independent software studio in Indonesia</p>
+                    <h1>Thoughtful apps for modern life.</h1>
+                </div>
+                <div class="hero-aside">
+                    <p>We design and build focused digital products that make everyday tasks simpler, more private, and more enjoyable.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#apps">Explore our apps</a>
+                        <a class="button secondary" href="https://apps.apple.com/us/developer/robihamanto-robihamanto/id1554080667" target="_blank" rel="noopener noreferrer">View on App Store</a>
                     </div>
                 </div>
-                <div class="services-elegant-cta">
-                    <p>Ready to transform your ideas into reality?</p>
-                    <a href="mailto:hamanto.st@gmail.com" class="services-elegant-button">Get in Touch</a>
+            </div>
+
+            <div class="product-stage">
+                <div class="stage-chrome">
+                    <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span>Hamanto Studio / Latest release</span>
                 </div>
+                <div class="stage-content">
+                    <div class="feature-copy">
+                        <span>Six apps. One independent studio.</span>
+                        <h2>Products built with purpose.</h2>
+                    </div>
+                    <article class="feature-card">
+                        <img src="assets/heritg-icon.jpg" alt="Heritg app icon" width="74" height="74">
+                        <small>Latest release</small>
+                        <h3>Heritg: Family Tree</h3>
+                        <div class="feature-meta"><span>Private by design</span><span>iPhone + iPad</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section shell" id="apps">
+            <div class="section-heading">
+                <h2>Apps made to feel effortless.</h2>
+                <p>From family history and personal finance to learning and everyday utilities, each product solves one clear problem well.</p>
+            </div>
+            <div class="app-grid">
+                <a class="app-card" href="https://family.heritg.us/en/" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/heritg-icon.jpg" alt="Heritg app icon" width="72" height="72" loading="lazy">
+                    <span class="category">Reference</span><h3>Heritg: Family Tree</h3><p>Build and preserve your private family history.</p>
+                </a>
+                <a class="app-card" href="https://apps.apple.com/us/app/calculaughtor-share-meme/id6754243783" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/calculaughtor-icon.jpg" alt="Calculaughtor app icon" width="72" height="72" loading="lazy">
+                    <span class="category">Entertainment</span><h3>Calculaughtor</h3><p>Share funny memes to a calculator.</p>
+                </a>
+                <a class="app-card" href="https://apps.apple.com/us/app/birthday-countdown-widget/id6749407334" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/birthday-icon.jpg" alt="Birthday app icon" width="72" height="72" loading="lazy">
+                    <span class="category">Utilities</span><h3>Birthday</h3><p>Keep birthday countdowns on your Home Screen.</p>
+                </a>
+                <a class="app-card" href="https://apps.apple.com/us/app/kid-quest-interactive-learn/id6748865495" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/kid-quest-icon.jpg" alt="Kid Quest app icon" width="72" height="72" loading="lazy">
+                    <span class="category">Education</span><h3>Kid Quest</h3><p>Interactive learning adventures for kids.</p>
+                </a>
+                <a class="app-card" href="https://spendlimit.hamanto.com" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/spend-limit-icon.jpg" alt="SpendLimit app icon" width="72" height="72" loading="lazy">
+                    <span class="category">Finance</span><h3>SpendLimit</h3><p>Track expenses and stay on budget, all offline.</p>
+                </a>
+                <a class="app-card" href="https://apps.apple.com/us/app/halalin/id1554080665" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/halalin-icon.jpg" alt="Halalin app icon" width="72" height="72" loading="lazy">
+                    <span class="category">Lifestyle</span><h3>Halalin</h3><p>Your halal information companion in Taiwan.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="section shell" id="services">
+            <div class="section-heading">
+                <h2>From an idea to a shipped product.</h2>
+                <p>Partner with us to design, build, and launch high-quality mobile experiences.</p>
+            </div>
+            <div class="service-grid">
+                <article class="service-card">
+                    <span class="number">01</span><h3>Mobile app development</h3>
+                    <p>Custom Android and iOS applications designed around your users and business goals.</p>
+                    <strong>Projects from $25,000 / 6 months</strong>
+                </article>
+                <article class="service-card">
+                    <span class="number">02</span><h3>AI product solutions</h3>
+                    <p>Practical AI integrations that add intelligence without adding unnecessary complexity.</p>
+                    <strong>Projects from $35,000 / 6 months</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="section shell">
+            <div class="contact-panel">
+                <h2>Have an idea worth building?</h2>
+                <a class="button" href="mailto:robi@hamanto.com">Start a conversation</a>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; <span id="currentYear"></span> PT Hamanto Solusi Terkini</p>
-        <p>Jakarta, Indonesia</p>
+    <footer id="company">
+        <div class="footer-grid shell">
+            <div><strong>PT Hamanto Studio Aja</strong><p>Software company based in Tangerang Selatan, Banten, Indonesia.</p></div>
+            <address><strong>Visit</strong>Jl. Elang Raya, Sawah Lama, Ciputat, Kota Tangerang Selatan, Banten 15413</address>
+            <div><strong>Contact</strong><a href="tel:+628999668252">+62&nbsp;899&#8209;9668&#8209;252</a><br><a href="mailto:robi@hamanto.com">robi@hamanto.com</a><br><span>&copy; <span id="currentYear"></span> Hamanto Studio</span></div>
+        </div>
     </footer>
 
     <script>
-        // Animated counter function
-        function animateCounter(element, target, duration = 2000) {
-            const start = 0;
-            const increment = target / (duration / 16);
-            let current = start;
-            
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    element.textContent = Math.floor(current).toLocaleString();
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    element.textContent = target.toLocaleString();
-                }
-            };
-            
-            updateCounter();
-        }
-
-        // Create particles
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = 50;
-
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                
-                // Random starting position
-                const startX = Math.random() * window.innerWidth;
-                const startY = Math.random() * window.innerHeight;
-                
-                // Random movement
-                const tx = (Math.random() - 0.5) * 200;
-                const ty = (Math.random() - 0.5) * 200;
-                
-                particle.style.left = `${startX}px`;
-                particle.style.top = `${startY}px`;
-                particle.style.setProperty('--tx', `${tx}px`);
-                particle.style.setProperty('--ty', `${ty}px`);
-                
-                // Random delay
-                particle.style.animationDelay = `${Math.random() * 3}s`;
-                
-                particlesContainer.appendChild(particle);
-            }
-        }
-
-        // Start animations when the page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            animateCounter(document.getElementById('totalUsers'), 500153);
-            createParticles();
-            // Set current year in footer
-            document.getElementById('currentYear').textContent = new Date().getFullYear();
-            const toggleBtn = document.getElementById('toggleServices');
-            const expandable = document.getElementById('servicesExpandable');
-            let expanded = false;
-            toggleBtn.addEventListener('click', () => {
-                expanded = !expanded;
-                expandable.classList.toggle('expanded', expanded);
-                toggleBtn.textContent = expanded ? 'Hide Services' : 'Show Services';
-            });
-        });
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
