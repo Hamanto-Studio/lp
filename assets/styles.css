@@ -66,7 +66,7 @@ img { display: block; }
 .button.secondary { border-color: var(--line); background: var(--surface-raised); color: var(--white); }
 .button.secondary:hover { background: #222; }
 
-.hero { padding: 88px 0 40px; }
+.hero { padding: 48px 0 40px; }
 .hero-copy {
     display: grid;
     grid-template-columns: minmax(0, 780px) 1fr;
@@ -278,7 +278,7 @@ footer {
     .site-header { height: 64px; }
     .site-nav { display: none; }
     .site-header > .button { min-height: 36px; padding: 0 13px; }
-    .hero { padding-top: 64px; }
+    .hero { padding-top: 40px; }
     .hero-copy { margin-bottom: 32px; }
     h1 { font-size: clamp(44px, 13vw, 60px); }
     .product-stage { min-height: 610px; }
