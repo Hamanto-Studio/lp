@@ -90,6 +90,16 @@ h1 {
 }
 .hero-aside p { margin-bottom: 22px; color: #b5b5b5; font-size: 16px; line-height: 1.5; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-metrics {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+.hero-metrics div { display: flex; flex-direction: column; gap: 5px; }
+.hero-metrics strong { font-size: 22px; font-weight: 500; letter-spacing: -0.04em; }
+.hero-metrics span { color: var(--muted); font-size: 12px; }
 
 .product-stage {
     min-height: 590px;
